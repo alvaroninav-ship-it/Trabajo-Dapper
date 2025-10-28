@@ -62,9 +62,43 @@ namespace SocialMedia.Core.Services
             return posts;
         }
 
+
+
+
         public async Task<IEnumerable<PostComentariosUsersResponse>> GetPostCommentUserAsync()
         {
             var posts = await _unitOfWork.PostRepository.GetPostCommentUserAsync();
+
+            return posts;
+        }
+
+        public async Task<IEnumerable<Comments3MonthAgoAndUsersOlder25Response>> Comments3MonthAgoAndUsersOlder25()
+        {
+            var posts = await _unitOfWork.PostRepository.Comments3MonthAgoAndUsersOlder25();
+
+            return posts;
+        }
+        public async Task<IEnumerable<PostHaveCommentsByUnder18Response>> PostHaveCommentsByUnder18()
+        {
+            var posts = await _unitOfWork.PostRepository.PostHaveCommentsByUnder18();
+
+            return posts;
+        }
+        public async Task<IEnumerable<UsersHasNeverCommentedResponse>> GetUsersHasNeverCommented()
+        {
+            var posts = await _unitOfWork.PostRepository.GetUsersHasNeverCommented();
+
+            return posts;
+        }
+        public async Task<IEnumerable<PostWithCommentsNotActivesResponse>> PostWithCommentsNotActives()
+        {
+            var posts = await _unitOfWork.PostRepository.PostWithCommentsNotActives();
+
+            return posts;
+        }
+        public async Task<IEnumerable<UsersWhoCommentedDifferentPostResponse>> UsersWhoCommentedDiferentPost()
+        {
+            var posts = await _unitOfWork.PostRepository.UsersWhoCommentedDiferentPost();
 
             return posts;
         }

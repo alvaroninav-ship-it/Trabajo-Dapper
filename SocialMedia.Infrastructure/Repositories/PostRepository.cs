@@ -58,6 +58,76 @@ namespace SocialMedia.Infrastructure.Repositories
             }
         }
 
+        public async Task<IEnumerable<UsersHasNeverCommentedResponse>> GetUsersHasNeverCommented()
+        {
+            try
+            {
+                var sql = PostQueries.UsersHasNeverCommented;
+
+                return await _dapper.QueryAsync<UsersHasNeverCommentedResponse>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+
+         public async Task<IEnumerable<Comments3MonthAgoAndUsersOlder25Response>> Comments3MonthAgoAndUsersOlder25()
+        { 
+            try
+            {
+                var sql = PostQueries.Comments3MonthAgoAndUsersOlder25;
+
+                return await _dapper.QueryAsync<Comments3MonthAgoAndUsersOlder25Response>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+
+        public async Task<IEnumerable<PostWithCommentsNotActivesResponse>> PostWithCommentsNotActives()
+        {
+            try
+            {
+                var sql = PostQueries.PostWithCommentsNotActives;
+
+                return await _dapper.QueryAsync<PostWithCommentsNotActivesResponse>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+
+        public async Task<IEnumerable<UsersWhoCommentedDifferentPostResponse>> UsersWhoCommentedDiferentPost()
+        {
+            try
+            {
+                var sql = PostQueries.UsersWhoCommentedDiferentPost;
+
+                return await _dapper.QueryAsync<UsersWhoCommentedDifferentPostResponse>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+        public async Task<IEnumerable<PostHaveCommentsByUnder18Response>> PostHaveCommentsByUnder18() 
+        { 
+            try
+            {
+                var sql = PostQueries.PostHaveCommentsByUnder18;
+
+                return await _dapper.QueryAsync<PostHaveCommentsByUnder18Response>(sql);
+            }
+            catch (Exception err)
+            {
+                throw new Exception(err.Message);
+            }
+        }
+
+
         //public async Task<Post> GetPostAsync(int id)
         //{
         //    var post = await _context.Posts.FirstOrDefaultAsync(
